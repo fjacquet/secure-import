@@ -55,6 +55,8 @@ Main options (`sbmgr -h` gives the full list):
 | Option | Purpose |
 |---|---|
 | `sbmgr probe`, `--probe-dump` | read-only check of what each BMC answers; `--probe-dump f.json` keeps the raw, redacted responses |
+| `-f`, `--format` | output format: `csv` (default) or `json` |
+| `-v`, `--verbose` | debug logs (never secrets) |
 | `--dry-run` | reads and validates everything, writes nothing: the result says what would change |
 | `--database` | `db` (default), `KEK`, `PK` or `dbx`. PK, KEK and dbx require `--confirm`; PK and KEK also require `SetupMode` or `AuditMode` |
 | `--signature`, `--signature-owner` | dbx: adds a SHA-256 signature (`db_import --database dbx`); POST format not confirmed |
@@ -90,7 +92,7 @@ sbmgr completion fish > ~/.config/fish/completions/sbmgr.fish # fish
 sbmgr completion powershell | Out-String | Invoke-Expression  # PowerShell
 ```
 
-The shell completes actions (`-a`), `--platform`, `--method`, `--reset-type`, `--format`
+The shell completes commands, `--platform`, `--method`, `--database`, `--reset-type`, `--format`
 and files (`-i`, `--cert-file`, `--ca-file`, `--probe-dump`).
 
 ## Security
